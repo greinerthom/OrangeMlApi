@@ -361,3 +361,15 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# env
+.env
+
+# Docker
+docker-compose.override.yml
+
+# Node / frontend
+node_modules/
+dist/
+
+# Optional: logs
+*.log
