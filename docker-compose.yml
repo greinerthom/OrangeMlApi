@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: orange-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: orange-api
+    container_name: orange-api
+    depends_on:
+      - mongo
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+
+      Mongo__ConnectionString: "mongodb://mongo:27017"
+      Mongo__Database: "orange_patterns"
+
+      Onnx__ModelPath: "Models/orange_resnet18.onnx"
+      Onnx__ClassesPath: "Models/classes.json"
+    ports:
+      - "7180:8080"
+
+volumes:
+  mongo_data:

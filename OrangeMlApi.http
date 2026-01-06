@@ -1,0 +1,6 @@
+@OrangeMlApi_HostAddress = http://localhost:5127
+
+GET {{OrangeMlApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: orange-mongo
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    image: orange-api
+    container_name: orange-api
+    depends_on:
+      - mongo
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+
+      # dopasuj do Twojej konfiguracji (masz sekcję "Mongo" w appsettings)
+      Mongo__ConnectionString: "mongodb://mongo:27017"
+      Mongo__Database: "${MONGO_DB}"
+
+      # ONNX – zostaje względna ścieżka w /app
+      Onnx__ModelPath: "Models/orange_resnet18.onnx"
+      Onnx__ClassesPath: "Models/classes.json"
+    ports:
+      - "${API_PORT}:8080"
+
+volumes:
+  mongo_data:
